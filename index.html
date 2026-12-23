@@ -307,7 +307,7 @@
                     </p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div id="potentiometry-card" class="card tech-card p-6 text-white bg-slate-800" onclick="openModal('potentiometry-modal')">
+                    <div id="potentiometry-card" class="card tech-card p-6 text-white bg-slate-800" onclick="openModal('potentiometry-modal')" role="button" tabindex="0">
                         <div class="overlay"></div>
                         <div class="relative z-10 flex flex-col h-full">
                             <div class="tech-icon">
@@ -319,7 +319,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="amperometry-card" class="card tech-card p-6 text-white bg-slate-800" onclick="openModal('amperometry-modal')">
+                    <div id="amperometry-card" class="card tech-card p-6 text-white bg-slate-800" onclick="openModal('amperometry-modal')" role="button" tabindex="0">
                         <div class="overlay"></div>
                         <div class="relative z-10 flex flex-col h-full">
                              <div class="tech-icon">
@@ -331,7 +331,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="spectrophotometry-card" class="card tech-card p-6 text-white bg-slate-800" onclick="openModal('spectrophotometry-modal')">
+                    <div id="spectrophotometry-card" class="card tech-card p-6 text-white bg-slate-800" onclick="openModal('spectrophotometry-modal')" role="button" tabindex="0">
                         <div class="overlay"></div>
                          <div class="relative z-10 flex flex-col h-full">
                              <div class="tech-icon">
@@ -496,7 +496,7 @@
     <!-- Potentiometry Modal -->
     <div id="potentiometry-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button" onclick="closeModal('potentiometry-modal')">&times;</span>
+            <span class="close-button" onclick="closeModal('potentiometry-modal')" role="button" tabindex="0" aria-label="Close">&times;</span>
             <h2 class="section-title mb-4">Potentiometry: Measuring Voltage</h2>
             <p class="mb-6 text-slate-600">Potentiometry measures the electrical potential (voltage) difference between a <span class="font-bold">measuring electrode</span> (sensitive to a specific ion) and a stable <span class="font-bold">reference electrode</span>. This voltage is logarithmically proportional to the ion's concentration, governed by the Nernst equation.</p>
             <div class="grid md:grid-cols-2 gap-6">
@@ -519,7 +519,7 @@
     <!-- Amperometry Modal -->
     <div id="amperometry-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button" onclick="closeModal('amperometry-modal')">&times;</span>
+            <span class="close-button" onclick="closeModal('amperometry-modal')" role="button" tabindex="0" aria-label="Close">&times;</span>
             <h2 class="section-title mb-4">Amperometry: Measuring Current</h2>
             <p class="mb-6 text-slate-600">Amperometry applies a constant voltage to drive an electrochemical reaction (oxidation or reduction) of the target substance. This reaction consumes or releases electrons, creating a current. The <span class="font-bold">magnitude of the current</span> is directly proportional to the substance's concentration.</p>
             <div class="grid md:grid-cols-2 gap-6">
@@ -538,7 +538,7 @@
     <!-- Spectrophotometry Modal -->
     <div id="spectrophotometry-modal" class="modal">
         <div class="modal-content">
-            <span class="close-button" onclick="closeModal('spectrophotometry-modal')">&times;</span>
+            <span class="close-button" onclick="closeModal('spectrophotometry-modal')" role="button" tabindex="0" aria-label="Close">&times;</span>
             <h2 class="section-title mb-4">Spectrophotometry: Using Light</h2>
             <p class="mb-6 text-slate-600">This technique, also known as <span class="font-bold">Co-oximetry</span>, measures how different chemical substances absorb different wavelengths of light, based on the Beer-Lambert Law.</p>
             <div class="space-y-4">
@@ -616,6 +616,8 @@
 
     </script>
 
+<script>/* Accessibility: Enter and Space activate items marked role="button" that are not real buttons */
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"]:not(button)')){e.preventDefault();e.target.click();}});</script>
 </body>
 </html>
 
